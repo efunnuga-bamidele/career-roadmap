@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dele&#39;s Career Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a single narrow column like a site logbook; summary gauge on top, tabs, then ticked steps. */
+:root{
+  --bg:#eef1f0; --surface:#ffffff; --ink:#15242b; --muted:#54656d; --line:#d2dad8;
+  --accent:#a8501c; --accent-soft:#f3e2d6; --on-accent:#ffffff; --good:#2c7a4d;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f191e; --surface:#17242b; --ink:#e6eeec; --muted:#9db0b6; --line:#2a3a42;
+    --accent:#e39256; --accent-soft:#3a2a20; --on-accent:#0f191e; --good:#63c08c;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f191e; --surface:#17242b; --ink:#e6eeec; --muted:#9db0b6; --line:#2a3a42;
+  --accent:#e39256; --accent-soft:#3a2a20; --on-accent:#0f191e; --good:#63c08c;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 56px;display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:.01em}
+h1{font-size:2.1rem;font-weight:700}
+h2{font-size:1.5rem}
+h3{font-size:1.2rem}
+p{margin:0}
+.sub{color:var(--muted);margin-top:6px;max-width:60ch}
+.gauge{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.gauge-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.gauge-num{font-family:var(--display);font-size:1.7rem;font-weight:700;font-variant-numeric:tabular-nums}
+.gauge-num small{font-size:1rem;font-weight:500;color:var(--muted)}
+.bar{height:10px;background:var(--accent-soft);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+@media (prefers-reduced-motion: reduce){.bar i{transition:none}}
+.next{font-size:.92rem;color:var(--muted)}
+.next b{color:var(--ink);font-weight:600}
+.sync{font-size:.8rem;color:var(--muted)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;position:sticky;top:0;background:var(--bg);padding-top:8px;z-index:2}
+.tab{font:inherit;font-family:var(--display);font-size:1.1rem;font-weight:600;letter-spacing:.02em;white-space:nowrap;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.blocks{display:flex;flex-direction:column;gap:18px}
+.intro{max-width:62ch}
+.phase{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.phase-head{padding:14px 16px 12px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.phase-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.when{font-family:var(--display);font-size:1rem;font-weight:600;color:var(--accent);letter-spacing:.03em;text-transform:uppercase}
+.count{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.aim{color:var(--muted);font-size:.95rem}
+.items{list-style:none;margin:0;padding:0}
+.items li+li{border-top:1px solid var(--line)}
+.item{width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:12px 16px;display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.box{flex:none;width:22px;height:22px;margin-top:1px;border:2px solid var(--muted);border-radius:6px;display:grid;place-items:center;color:transparent;font-size:15px;line-height:1;font-weight:700}
+.item[aria-checked="true"] .box{background:var(--good);border-color:var(--good);color:var(--surface)}
+.item[aria-checked="true"] .txt{color:var(--muted);text-decoration:line-through}
+.txt{display:block}
+.why{display:block;font-size:.88rem;color:var(--muted);margin-top:3px}
+.cards{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.tag{align-self:flex-start;font-size:.75rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:99px}
+.meta{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+.habits{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.habit{display:flex;flex-direction:column;gap:6px}
+.habit-name{font-size:.95rem;font-weight:500}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{font:inherit;font-size:.85rem;font-weight:600;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer}
+.day.today{border-color:var(--accent)}
+.day[aria-pressed="true"]{background:var(--good);border-color:var(--good);color:var(--surface)}
+.note{display:flex;flex-direction:column;gap:6px}
+.note label{font-family:var(--display);font-size:1.2rem;font-weight:600}
+.note .hint{font-size:.88rem;color:var(--muted)}
+textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:110px;width:100%;resize:vertical}
+.sources{font-size:.88rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.sources a{color:var(--accent);overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Dele&#39;s Career Roadmap</h1>
+    <p class="sub">Steam Field Service Engineer to a higher-skilled, better-paid role by November 2027.</p>
+  </header>
+  <section class="gauge" aria-label="Overall progress">
+    <div class="gauge-row"><div class="gauge-num" id="num"></div><div class="sync" id="sync">Progress saves on this device</div></div>
+    <div class="bar"><i id="bar" style="width:0%"></i></div>
+    <div class="next" id="next"></div>
+  </section>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav>
+  <main class="blocks" id="main"></main>
+</div>
+<script>
+var APP = {"id": "career", "tabs": [{"id": "roadmap", "label": "Roadmap", "blocks": [{"kind": "intro", "text": "Twelve months, four stages, from Steam Field Service Engineer to a higher-skilled and better-paid steam and energy role. The halfway check falls in May 2027. Tick each step as you finish it."}, {"kind": "phase", "when": "Nov 2026 to Jan 2027", "title": "Secure the base", "aim": "Finish probation well and start collecting proof of your UK experience.", "items": [{"id": "c1", "text": "Pass your four-month probation review, due around mid-December", "why": "A confirmed position is the ground everything else stands on."}, {"id": "c2", "text": "Start a boiler experience log: date, site, boiler type and rating, what you did, who can confirm it", "why": "BOAS asks for verified practical experience with evidence. The same log feeds your CV and professional registration."}, {"id": "c3", "text": "Ask your Steam Team Leader for a development conversation once probation is confirmed", "why": "Ask where the team needs more skill and which training the company will fund."}, {"id": "c4", "text": "Read BG01, the UK guidance on safe operation of boilers", "why": "Note where UK practice differs from what you did in Nigeria and Portugal."}, {"id": "c5", "text": "Pass the driving theory test and begin manual lessons", "why": "Most adverts for these roles ask for a full UK licence."}, {"id": "c6", "text": "Rewrite your CV and LinkedIn in UK terms", "why": "Lead with Bosch industrial boilers, Weishaupt W-FM and Lamtec burner management, and Siemens PLC and SCADA. Few engineers combine combustion and controls."}]}, {"kind": "phase", "when": "Feb to Apr 2027", "title": "Earn the UK tickets", "aim": "Hold the qualifications UK employers screen for.", "items": [{"id": "c7", "text": "Book and pass BOAS, aiming for the dual award (Cert IBO and Dip BOM)", "why": "Ask the company to fund it first. See the Tickets tab for cost and entry rules."}, {"id": "c8", "text": "Complete IOSH Managing Safely", "why": "Site-based utilities roles often list an IOSH qualification as essential."}, {"id": "c9", "text": "Pass the practical driving test", "why": ""}, {"id": "c10", "text": "Get a UK ENIC statement of comparability for your HND", "why": "It lets employers and institutions place your qualification quickly."}, {"id": "c11", "text": "Join a professional institution and ask for a registration mentor", "why": "The IET suits an electrical and electronics HND. Aim for EngTech or IEng."}]}, {"kind": "phase", "when": "May to Jul 2027", "title": "Widen your scope", "aim": "Do the work of the next role before you hold the title.", "items": [{"id": "c12", "text": "Halfway check: compare your log and tickets with three live adverts for your target role and list the gaps", "why": ""}, {"id": "c13", "text": "Ask to lead one rental project end to end: survey, installation, commissioning, handover", "why": ""}, {"id": "c14", "text": "Write three one-page case studies from real jobs", "why": "For each: the problem, what you did, and the measured result."}, {"id": "c15", "text": "Ask an ACS training centre to assess your route into commercial gas (COCN1 and CIGA1)", "why": "Commissioning adverts often ask for it. Your entry route depends on the gas work you can evidence."}, {"id": "c16", "text": "Introduce yourself to two specialist engineering recruiters and set job alerts", "why": "This is to learn what the market pays. You do not have to move yet."}, {"id": "c17", "text": "Draft your IEng application or technical report with your mentor", "why": ""}]}, {"kind": "phase", "when": "Aug to Nov 2027", "title": "Make the move", "aim": "Turn a year of UK proof into a better role, inside or outside the company.", "items": [{"id": "c18", "text": "At your one-year mark on 17 August 2027, ask for a pay and role review", "why": "Bring your log, tickets and case studies."}, {"id": "c19", "text": "Apply for four to six well-matched roles", "why": "A few careful applications do better than many quick ones."}, {"id": "c20", "text": "Build interview answers from your case studies and rehearse them aloud", "why": ""}, {"id": "c21", "text": "Compare the whole package before accepting", "why": "Base pay, overtime, travel, nights away, pension and training."}, {"id": "c22", "text": "Before resigning, check your notice period, any training-cost repayment clause, and whether your right to work is tied to your employer", "why": ""}, {"id": "c23", "text": "Submit your IEng or EngTech application", "why": "Registration itself may arrive a little after the twelve months, and that is fine."}]}]}, {"id": "roles", "label": "Target roles", "blocks": [{"kind": "intro", "text": "Three realistic next roles. The first keeps you at one site and home each evening. The second pays most and travels most. The third carries the least risk."}, {"kind": "cards", "cards": [{"tag": "Recommended", "title": "Site utilities or steam and energy engineer", "body": "You look after the steam, boilers, water treatment, compressed air and controls at one site: a food, drink, pharmaceutical or chemical plant, a hospital energy centre or a biomass plant. It draws on almost everything you have done since 2012.", "meta": [["Pay seen in adverts", "£33,000 to £38,500 for a site services coordinator; £55,000 to £70,000 for a boiler and auxiliaries engineer at a North East biomass plant (2024 advert)"], ["Usually asked for", "BOAS, IOSH, strong controls and fault-finding"], ["Working pattern", "Fixed site, sometimes shifts"]]}, {"tag": "Highest pay", "title": "Industrial boiler commissioning engineer", "body": "You commission large steam boiler systems for a manufacturer at industrial sites across the UK. Your Bosch commissioning years and burner management training are a direct match.", "meta": [["Pay seen in adverts", "£49,000 basic, £70,000 to £75,000 with overtime, weekends and nights away"], ["Usually asked for", "Commissioning background, HNC or HND, often commercial gas"], ["Working pattern", "Frequent travel and nights away from home"]]}, {"tag": "Lowest risk", "title": "Senior or lead role at Atlas Copco Rental", "body": "Grow where you are, towards lead steam engineer, technical support, or project and applications engineer for steam rental. Some of these are depot-based.", "meta": [["Pay", "Not published. Ask at your review."], ["What it takes", "A strong first year, BOAS, and visible ownership of whole projects"]]}]}, {"kind": "sources", "text": "Pay figures come from job adverts found in November 2026. They vary by employer and region, so treat them as a guide.", "links": []}]}, {"id": "tickets", "label": "Tickets", "blocks": [{"kind": "intro", "text": "The qualifications that open these roles, in the order worth doing them."}, {"kind": "cards", "cards": [{"tag": "Priority 1", "title": "BOAS: Boiler Operation Accreditation Scheme", "body": "The recognised UK accreditation for boiler operators and boiler plant managers. The dual award gives you both Cert IBO and Dip BOM.", "meta": [["Length", "5 days including assessment"], ["Cost seen", "Spirax Sarco lists £2,100 plus VAT, plus CEA fees of £485 (operator) or £535 (manager)"], ["Entry", "6 months or 100 hours of verified practical experience, with evidence"], ["Valid for", "5 years, then a renewal course"]]}, {"tag": "Priority 2", "title": "Full UK driving licence", "body": "Nearly every advert for these roles asks for one. Keep the theory and lessons moving alongside work.", "meta": []}, {"tag": "Priority 3", "title": "IOSH Managing Safely", "body": "A short health and safety course that site-based roles often ask for. Prices vary between providers, so compare a few.", "meta": []}, {"tag": "Priority 4", "title": "Professional registration: EngTech or IEng", "body": "Registration through an institution licensed by the Engineering Council. Without an accredited UK qualification you apply by individual assessment, which can include a technical report based on your experience.", "meta": [["First step", "Join an institution and ask for a mentor"]]}, {"tag": "Priority 5", "title": "Commercial gas: COCN1 and CIGA1", "body": "The ACS assessments for commercial gas work on appliances above 70 kW. They matter most for commissioning roles. The assessments are built for experienced gas operatives, so ask a centre which entry route fits you.", "meta": [["Cost seen", "5-day packages from about £780 to £1,250 plus VAT"]]}, {"tag": "Helpful", "title": "UK ENIC statement of comparability", "body": "An official statement of how your Nigerian HND compares with UK levels. Useful for employers and for registration.", "meta": []}]}, {"kind": "sources", "text": "Where the details came from:", "links": [["Spirax Sarco BOAS course page", "https://www.spiraxsarco.com/global/en-GB/training/boas"], ["Combustion Engineering Association on BOAS", "https://cea.org.uk/?p=234"], ["Engineering Council on academic qualifications", "https://www.engc.org.uk/our-role-as-regulator/faqs/academic-qualifications/"], ["Worcester Bosch commercial ACS course", "https://www.worcester-bosch.co.uk/professional/training/courses/commercial-acs-training-and-assessment-course"]]}]}, {"id": "notes", "label": "Notes", "blocks": [{"kind": "note", "id": "log", "title": "Experience log", "hint": "Date, site, boiler type and rating, what you did, who can confirm it."}, {"kind": "note", "id": "dev", "title": "Development conversation", "hint": "What your team leader said about skills, training and funding."}, {"kind": "note", "id": "check", "title": "Halfway check, May 2027", "hint": "Gaps against three live adverts, and what you will do about each."}]}]};
+var LS_KEY = "plan-" + APP.id;
+var DAYS = ["M","T","W","T","F","S","S"];
+var state = {done:{}, notes:{}, habits:{}, updated:0};
+var tab = APP.tabs[0].id;
+var ref = null, writing = false, dirty = false, pushTimer = null;
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function normalize(s){s = (s && typeof s === "object") ? s : {};return {done:s.done||{}, notes:s.notes||{}, habits:s.habits||{}, updated:s.updated||0}}
+function loadLocal(){try{var r = localStorage.getItem(LS_KEY); if(r){state = normalize(JSON.parse(r))}}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LS_KEY, JSON.stringify(state))}catch(e){}}
+function pad(n){return String(n).padStart(2,"0")}
+function weekKey(){var d = new Date(); d.setDate(d.getDate() - ((d.getDay()+6)%7)); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function todayIdx(){return (new Date().getDay()+6)%7}
+function allItems(){var out=[];APP.tabs.forEach(function(t){t.blocks.forEach(function(b){if(b.kind==="phase"){b.items.forEach(function(i){out.push(i)})}})});return out}
+
+function setStatus(where){var el=document.getElementById("sync"); if(el){el.textContent = where==="account" ? "Progress saves to your account" : "Progress saves on this device"}}
+
+function changed(){
+  state.updated = Date.now();
+  var keys = Object.keys(state.habits).sort();
+  while(keys.length > 8){delete state.habits[keys.shift()]}
+  saveLocal();
+  if(ref){clearTimeout(pushTimer); pushTimer = setTimeout(pushDb, 800)}
+}
+function pushDb(){
+  if(!ref){return}
+  if(writing){dirty = true; return}
+  writing = true;
+  ref.set(JSON.parse(JSON.stringify(state))).then(function(){setStatus("account")}, function(){setStatus("device")}).then(function(){
+    writing = false;
+    if(dirty){dirty = false; pushDb()}
+  });
+}
+function wait(ms){return new Promise(function(r){setTimeout(r, ms)})}
+async function initDb(){
+  try{
+    var tries = 0;
+    while(!(window.claude && window.claude.use) && tries < 24){await wait(250); tries++}
+    if(!(window.claude && window.claude.use)){return}
+    var db = await window.claude.use("db");
+    if(!db){return}
+    var r = db.doc("plan/state");
+    var snap = await Promise.race([r.get(), wait(10000).then(function(){throw new Error("timeout")})]);
+    ref = r;
+    if(snap && snap.exists){
+      var remote = normalize(JSON.parse(JSON.stringify(snap.data() || {})));
+      if(remote.updated > state.updated){
+        var active = document.activeElement;
+        if(!(active && active.tagName === "TEXTAREA")){state = remote; saveLocal(); render()}
+      } else if(state.updated > remote.updated){pushDb()}
+    } else if(state.updated){pushDb()}
+    setStatus("account");
+  }catch(e){ref = null}
+}
+
+function renderHead(){
+  var items = allItems(), done = items.filter(function(i){return state.done[i.id]}).length;
+  document.getElementById("num").innerHTML = done + " <small>of " + items.length + " steps done</small>";
+  document.getElementById("bar").style.width = (items.length ? Math.round(done/items.length*100) : 0) + "%";
+  var nxt = items.filter(function(i){return !state.done[i.id]})[0];
+  document.getElementById("next").innerHTML = nxt ? "Next step: <b>" + esc(nxt.text) + "</b>" : "<b>Every step is done. Well earned.</b>";
+}
+function renderTabs(){
+  document.getElementById("tabs").innerHTML = APP.tabs.map(function(t){
+    return '<button class="tab" role="tab" id="tab-'+t.id+'" data-tab="'+t.id+'" aria-selected="'+(t.id===tab)+'">'+esc(t.label)+'</button>';
+  }).join("");
+}
+function blockHtml(b){
+  if(b.kind === "intro"){return '<p class="intro">'+esc(b.text)+'</p>'}
+  if(b.kind === "heading"){return '<h2>'+esc(b.text)+'</h2>'}
+  if(b.kind === "phase"){
+    var d = b.items.filter(function(i){return state.done[i.id]}).length;
+    return '<section class="phase"><div class="phase-head"><div class="phase-top"><span class="when">'+esc(b.when)+'</span><span class="count">'+d+' of '+b.items.length+'</span></div><h3>'+esc(b.title)+'</h3><p class="aim">'+esc(b.aim)+'</p></div><ul class="items">'+
+      b.items.map(function(i){
+        var on = !!state.done[i.id];
+        return '<li><button class="item" role="checkbox" aria-checked="'+on+'" data-item="'+i.id+'"><span class="box" aria-hidden="true">&#10003;</span><span><span class="txt">'+esc(i.text)+'</span>'+(i.why ? '<span class="why">'+esc(i.why)+'</span>' : '')+'</span></button></li>';
+      }).join("")+'</ul></section>';
+  }
+  if(b.kind === "cards"){
+    return '<div class="cards">'+b.cards.map(function(c){
+      return '<article class="card">'+(c.tag ? '<span class="tag">'+esc(c.tag)+'</span>' : '')+'<h3>'+esc(c.title)+'</h3><p>'+esc(c.body)+'</p>'+
+        (c.meta ? '<ul class="meta">'+c.meta.map(function(m){return '<li><b>'+esc(m[0])+':</b> '+esc(m[1])+'</li>'}).join("")+'</ul>' : '')+'</article>';
+    }).join("")+'</div>';
+  }
+  if(b.kind === "habits"){
+    var wk = weekKey(), w = state.habits[wk] || {}, t = todayIdx();
+    return '<section class="habits"><div><h3>'+esc(b.title)+'</h3><p class="aim">Week starting '+esc(wk.split("-").reverse().join("/"))+'. Tap a day when you have done it. A new week starts fresh each Monday.</p></div>'+
+      b.habits.map(function(h){
+        var row = w[h.id] || [];
+        return '<div class="habit"><span class="habit-name">'+esc(h.text)+'</span><div class="days">'+DAYS.map(function(dn, ix){
+          return '<button class="day'+(ix===t?' today':'')+'" data-habit="'+h.id+'" data-day="'+ix+'" aria-pressed="'+(!!row[ix])+'" aria-label="'+esc(h.text)+', day '+(ix+1)+'">'+dn+'</button>';
+        }).join("")+'</div></div>';
+      }).join("")+'</section>';
+  }
+  if(b.kind === "note"){
+    return '<div class="note"><label for="note-'+b.id+'">'+esc(b.title)+'</label><span class="hint">'+esc(b.hint)+'</span><textarea id="note-'+b.id+'" data-note="'+b.id+'">'+esc(state.notes[b.id] || "")+'</textarea></div>';
+  }
+  if(b.kind === "sources"){
+    return '<div class="sources"><span>'+esc(b.text)+'</span>'+b.links.map(function(l){return '<span>'+esc(l[0])+': '+esc(l[1])+'</span>'}).join("")+'</div>';
+  }
+  return "";
+}
+function renderMain(){
+  var t = APP.tabs.filter(function(x){return x.id===tab})[0];
+  document.getElementById("main").innerHTML = t.blocks.map(blockHtml).join("");
+}
+function render(){renderHead(); renderTabs(); renderMain()}
+
+document.addEventListener("click", function(e){
+  var el = e.target.closest ? e.target.closest("[data-tab],[data-item],[data-habit]") : null;
+  if(!el){return}
+  if(el.dataset.tab){tab = el.dataset.tab; renderTabs(); renderMain(); return}
+  if(el.dataset.item){
+    var id = el.dataset.item;
+    if(state.done[id]){delete state.done[id]} else {state.done[id] = true}
+    changed(); renderHead(); renderMain(); return;
+  }
+  if(el.dataset.habit){
+    var wk = weekKey(), h = el.dataset.habit, ix = Number(el.dataset.day);
+    if(!state.habits[wk]){state.habits[wk] = {}}
+    var row = (state.habits[wk][h] || [false,false,false,false,false,false,false]).slice();
+    row[ix] = !row[ix];
+    state.habits[wk][h] = row;
+    changed();
+    el.setAttribute("aria-pressed", String(row[ix]));
+  }
+});
+document.addEventListener("input", function(e){
+  var el = e.target;
+  if(el && el.dataset && el.dataset.note){state.notes[el.dataset.note] = el.value; changed()}
+});
+
+loadLocal();
+render();
+initDb();
+</script>
+</body>
+</html>
